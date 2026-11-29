@@ -19,14 +19,14 @@ vector<int> dist;
 void marwan(int cs) {
     cin >> n >> m;
     g.assign(n + 1, vector<pair<int, int>>());
-    dist.assign(n + 1, 1e9);
+    dist.assign(n + 1, INT_MAX);
     for (int i = 0; i < m; i++) {
         int u, v, w;
         cin >> u >> v >> w;
         g[u].push_back({v, w});
         g[v].push_back({u, w});
     }
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    priority_queue<array<int, 2>, vector<array<int, 2>>, greater<array<int, 2>>> pq;
     pq.push({0, 1});
     dist[1] = 0;
     while (!pq.empty()) {
@@ -36,6 +36,7 @@ void marwan(int cs) {
             cout << dist[u] << endl;
             return;
         }
+
         if (cost > dist[u])
             continue;
         for (auto [v, w] : g[u]) {
