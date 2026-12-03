@@ -18,33 +18,16 @@ void marwan(int cs) {
     cin >> n >> k >> x;
     string s;
     cin >> s;
-    multiset<int> ts;
-    for (int i = 0; i < k; i++)
-        ts.insert(x);
     auto f = [&](string &t) {
         int ans = 0;
-        multiset<int> ms = ts;
+        int empty = k, free_sits_on_empty = 0;
         for (int i = 0; i < n; i++) {
-            if (ms.empty())
-                break;
             if (t[i] == 'E') {
-                int val = *ms.begin();
-                if (val < x) {
-                    ans++;
-                    ms.erase(ms.begin());
-                    val--;
-                    if (val)
-                        ms.insert(val);
-                }
+                if (free_sits_on_empty > 0)
+                    free_sits_on_empty--, ans++;
             } else {
-                int val = *ms.rbegin();
-                if (val == x) {
-                    ans++;
-                    ms.erase(--ms.end());
-                    val--;
-                    if (val)
-                        ms.insert(val);
-                }
+                if (empty > 0)
+                    empty--, free_sits_on_empty += x - 1, ans++;
             }
         }
         return ans;
