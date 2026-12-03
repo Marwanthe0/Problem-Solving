@@ -31,6 +31,24 @@ void marwan(int cs) {
         print(1, 2, 1);
         return;
     }
+    int d = 1, a = 1, b = 1, D = 1;
+    for (int i = 2; i <= n; i++) {
+        while (ask(1, i, d)) {
+            a = i, D = d;
+            d++;
+        }
+    }
+    d = D;
+    for (int i = 2; i <= n; i++) {
+        if (i == a)
+            continue;
+        while (ask(a, i, d)) {
+            D = d;
+            b = i;
+            d++;
+        }
+    }
+    print(a, b, D);
 }
 int32_t main() {
     ios_base::sync_with_stdio(false);
@@ -38,7 +56,6 @@ int32_t main() {
     int t;
     cin >> t;
     for (int i = 1; i <= t; i++) {
-        cout << "Case " << i << ": ";
         marwan(i);
     }
     return 0;
